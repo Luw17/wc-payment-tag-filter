@@ -1,8 +1,12 @@
 <?php
-if ( ! defined( 'ABSPATH' ) ) exit;
+namespace Luw\WcPaymentTagFilter\Model;
 
-class PTF_Settings {
-    const OPTION_KEY = 'wc_ptf_mappings';
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
+
+class Settings {
+    const OPTION_KEY = 'wc_ptf_mappings_v2';
 
     public static function get_mappings() {
         $mappings = get_option( self::OPTION_KEY, [] );
@@ -10,7 +14,9 @@ class PTF_Settings {
     }
 
     public static function save_mappings( $mappings ) {
-        if ( ! is_array( $mappings ) ) return false;
+        if ( ! is_array( $mappings ) ) {
+            return false;
+        }
         return update_option( self::OPTION_KEY, $mappings );
     }
 }
